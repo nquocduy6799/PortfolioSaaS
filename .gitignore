@@ -1,0 +1,13 @@
+bin/
+obj/
+.dotnet_home/
+
+*.user
+*.suo
+*.rsuser
+.vs/
+
+appsettings.Local.json
+appsettings.*.local.json
+
+*.log

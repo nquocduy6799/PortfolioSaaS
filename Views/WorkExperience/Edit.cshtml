@@ -1,0 +1,81 @@
+@model PortfolioSaaS.Models.WorkExperience
+@{
+    ViewData["Title"] = "Chỉnh Sửa Kinh Nghiệm";
+}
+
+<section class="pt-32 pb-24">
+    <div class="max-w-2xl mx-auto px-6">
+
+        <!-- Header -->
+        <div class="flex items-center justify-between mb-8">
+            <div>
+                <h1 class="text-3xl font-bold tracking-tighter">Chỉnh Sửa Kinh Nghiệm</h1>
+                <p class="text-zinc-500 dark:text-zinc-400 mt-1 text-sm">Cập nhật thông tin kinh nghiệm làm việc.</p>
+            </div>
+            <a asp-action="Index" class="flex items-center gap-2 text-sm text-zinc-500 hover:text-accent transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                </svg>
+                Quay lại
+            </a>
+        </div>
+
+        <form asp-action="Edit" method="post" class="space-y-6">
+            @Html.AntiForgeryToken()
+            <input asp-for="Id" type="hidden" />
+
+            <div asp-validation-summary="ModelOnly"
+                 class="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-700 dark:text-red-400 text-sm">
+            </div>
+
+            <div class="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-5">
+
+                <div class="grid md:grid-cols-2 gap-5">
+                    <div>
+                        <label asp-for="Year" class="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-2"></label>
+                        <input asp-for="Year" class="w-full px-4 py-3 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-sm focus:border-accent focus:ring-2 focus:ring-accent/20 outline-none transition-all" />
+                        <span asp-validation-for="Year" class="text-red-500 text-xs mt-1 block"></span>
+                    </div>
+                    <div>
+                        <label asp-for="SortOrder" class="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-2"></label>
+                        <input asp-for="SortOrder" type="number" min="0" class="w-full px-4 py-3 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-sm focus:border-accent focus:ring-2 focus:ring-accent/20 outline-none transition-all" />
+                        <span asp-validation-for="SortOrder" class="text-red-500 text-xs mt-1 block"></span>
+                    </div>
+                </div>
+
+                <div>
+                    <label asp-for="Role" class="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-2"></label>
+                    <input asp-for="Role" class="w-full px-4 py-3 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-sm focus:border-accent focus:ring-2 focus:ring-accent/20 outline-none transition-all" />
+                    <span asp-validation-for="Role" class="text-red-500 text-xs mt-1 block"></span>
+                </div>
+
+                <div>
+                    <label asp-for="Company" class="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-2"></label>
+                    <input asp-for="Company" class="w-full px-4 py-3 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-sm focus:border-accent focus:ring-2 focus:ring-accent/20 outline-none transition-all" />
+                    <span asp-validation-for="Company" class="text-red-500 text-xs mt-1 block"></span>
+                </div>
+
+                <div>
+                    <label asp-for="Description" class="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-2"></label>
+                    <textarea asp-for="Description" rows="4" class="w-full px-4 py-3 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-sm focus:border-accent focus:ring-2 focus:ring-accent/20 outline-none transition-all resize-none"></textarea>
+                    <span asp-validation-for="Description" class="text-red-500 text-xs mt-1 block"></span>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="flex flex-col sm:flex-row items-center justify-end gap-4 pt-2">
+                <a asp-action="Index" class="px-6 py-3 rounded-xl border border-zinc-300 dark:border-zinc-700 text-sm font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all w-full sm:w-auto text-center">
+                    Huỷ
+                </a>
+                <button type="submit"
+                        class="px-8 py-3 rounded-xl bg-accent text-white font-semibold hover:brightness-110 transition-all shadow-lg shadow-accent/25 w-full sm:w-auto">
+                    Lưu Thay Đổi
+                </button>
+            </div>
+        </form>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

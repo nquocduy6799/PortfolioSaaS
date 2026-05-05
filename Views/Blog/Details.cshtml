@@ -1,0 +1,35 @@
+@model PortfolioSaaS.Models.BlogPost
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<section class="pt-32 pb-24">
+    <div class="max-w-3xl mx-auto px-6">
+        <a href="/Blog" class="inline-flex items-center gap-2 text-sm text-zinc-500 hover:text-accent transition-colors mb-8">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+            </svg>
+            Quay lại Blog
+        </a>
+
+        <article>
+            <h1 class="text-4xl md:text-5xl font-bold tracking-tighter mb-4">@Model.Title</h1>
+            <p class="text-sm text-zinc-500 mb-8">@Model.CreatedAt.ToString("dd MMMM, yyyy")</p>
+            <div class="w-16 h-1 bg-accent rounded-full mb-8"></div>
+
+            @if (!string.IsNullOrWhiteSpace(Model.ImagePath))
+            {
+                <div class="mb-8 overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900">
+                    <img src="@Model.ImagePath"
+                         alt="@Model.Title"
+                         class="h-auto max-h-[520px] w-full object-cover"
+                         loading="eager" />
+                </div>
+            }
+
+            <div class="text-zinc-600 dark:text-zinc-400 leading-relaxed text-lg space-y-4">
+                <p>@Model.Content</p>
+            </div>
+        </article>
+    </div>
+</section>

@@ -1,0 +1,92 @@
+@model PortfolioSaaS.Models.Project
+@{
+    ViewData["Title"] = "Chỉnh Sửa Dự Án";
+}
+
+<section class="pt-32 pb-24">
+    <div class="max-w-2xl mx-auto px-6">
+
+        <div class="flex items-center justify-between mb-8">
+            <div>
+                <h1 class="text-3xl font-bold tracking-tighter">Chỉnh Sửa Dự Án</h1>
+                <p class="text-zinc-500 dark:text-zinc-400 mt-1 text-sm">Cập nhật thông tin dự án.</p>
+            </div>
+            <a asp-action="Index" class="flex items-center gap-2 text-sm text-zinc-500 hover:text-accent transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                </svg>
+                Quay lại
+            </a>
+        </div>
+
+        <form asp-action="Edit" method="post" enctype="multipart/form-data" class="space-y-6">
+            @Html.AntiForgeryToken()
+            <input asp-for="Id" type="hidden" />
+
+            <div asp-validation-summary="ModelOnly"
+                 class="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-700 dark:text-red-400 text-sm">
+            </div>
+
+            <div class="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-5">
+
+                <div>
+                    <label asp-for="Title" class="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-2"></label>
+                    <input asp-for="Title" class="w-full px-4 py-3 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-sm focus:border-accent focus:ring-2 focus:ring-accent/20 outline-none transition-all" />
+                    <span asp-validation-for="Title" class="text-red-500 text-xs mt-1 block"></span>
+                </div>
+
+                <div>
+                    <label asp-for="Description" class="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-2"></label>
+                    <textarea asp-for="Description" rows="4" class="w-full px-4 py-3 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-sm focus:border-accent focus:ring-2 focus:ring-accent/20 outline-none transition-all resize-none"></textarea>
+                    <span asp-validation-for="Description" class="text-red-500 text-xs mt-1 block"></span>
+                </div>
+
+                <div>
+                    <label asp-for="GitHubLink" class="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-2"></label>
+                    <input asp-for="GitHubLink" type="url" class="w-full px-4 py-3 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-sm focus:border-accent focus:ring-2 focus:ring-accent/20 outline-none transition-all" />
+                    <span asp-validation-for="GitHubLink" class="text-red-500 text-xs mt-1 block"></span>
+                </div>
+
+                <!-- Current image -->
+                @if (!string.IsNullOrEmpty(Model.ImagePath))
+                {
+                    <div>
+                        <label class="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-2">Ảnh Hiện Tại</label>
+                        <div class="w-full h-40 rounded-xl overflow-hidden bg-zinc-100 dark:bg-zinc-800">
+                            <img src="@Model.ImagePath" alt="@Model.Title" class="w-full h-full object-cover" />
+                        </div>
+                    </div>
+                }
+
+                <div>
+                    <label class="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-2">Thay Ảnh Mới (tuỳ chọn)</label>
+                    <label class="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-zinc-300 dark:border-zinc-700 rounded-xl cursor-pointer hover:border-accent/60 transition-colors bg-zinc-50 dark:bg-zinc-900/50">
+                        <div class="flex flex-col items-center gap-2 text-zinc-400">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                            </svg>
+                            <span class="text-sm">Kéo thả hoặc <span class="text-accent font-medium">click để chọn</span></span>
+                            <span class="text-xs">JPG, PNG, WEBP — tối đa 5 MB</span>
+                        </div>
+                        <input name="ImageFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif" class="hidden" />
+                    </label>
+                    <span class="field-validation-valid text-red-500 text-xs mt-1 block" data-valmsg-for="ImageFile" data-valmsg-replace="true"></span>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-end gap-4 pt-2">
+                <a asp-action="Index" class="px-6 py-3 rounded-xl border border-zinc-300 dark:border-zinc-700 text-sm font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all w-full sm:w-auto text-center">
+                    Huỷ
+                </a>
+                <button type="submit"
+                        class="px-8 py-3 rounded-xl bg-accent text-white font-semibold hover:brightness-110 transition-all shadow-lg shadow-accent/25 w-full sm:w-auto">
+                    Lưu Thay Đổi
+                </button>
+            </div>
+        </form>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
