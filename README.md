@@ -1,85 +1,52 @@
 # PortfolioSaaS
 
-> Website portfolio cá nhân phong cách **Modern Minimalist SaaS** — lấy cảm hứng từ Linear, Vercel, Raycast.
+PortfolioSaaS là website portfolio cá nhân xây bằng ASP.NET Core 8 MVC, EF Core và SQL Server, tập trung giới thiệu hồ sơ, dự án, kinh nghiệm, blog và form liên hệ. Project có CRUD nội dung, đăng nhập admin, upload ảnh Cloudinary, responsive UI và phong cách Modern Minimalist SaaS, thể hiện khả năng full-stack .NET từ backend đến giao diện.
 
 ## Mục Tiêu
 
-Xây dựng trang portfolio cá nhân chuyên nghiệp để giới thiệu kỹ năng, dự án và bài viết blog. Thiết kế tối giản, hiện đại với hiệu ứng mượt mà, tối ưu hiệu năng.
+Xây dựng trang portfolio cá nhân chuyên nghiệp để giới thiệu kỹ năng, dự án, kinh nghiệm và bài viết blog. Thiết kế tối giản, hiện đại, responsive và tối ưu cho trải nghiệm người dùng.
 
 ## Công Nghệ Sử Dụng
 
 | Công nghệ | Mô tả |
 |---|---|
-| **ASP.NET Core 8 MVC** | Backend framework |
-| **Entity Framework Core** | ORM cho SQL Server |
-| **TailwindCSS** | Utility-first CSS framework |
-| **SQL Server (LocalDB)** | Cơ sở dữ liệu |
-| **Inter Font** | Typography chính |
+| ASP.NET Core 8 MVC | Backend framework |
+| Entity Framework Core | ORM cho SQL Server |
+| SQL Server LocalDB | Cơ sở dữ liệu |
+| Bootstrap / CSS | Giao diện responsive |
+| Cloudinary | Lưu trữ và quản lý hình ảnh |
 
 ## Tính Năng
 
-- **Hero Section** — radial-gradient zinc, accent indigo, tagline "Phát triển phần mềm với C#"
-- **Projects** — Card floating với glow indigo, animation drag & drop
-- **Blog** — Typography Inter, fade-in khi scroll
-- **Contact** — Form backdrop-blur, gửi tin nhắn lưu vào database
-- **Dark/Light Mode** — Chuyển mượt mà với transition-colors
-- **Floating Navbar** — Backdrop-blur, ẩn khi scroll xuống
-- **Responsive** — Hỗ trợ tất cả kích thước màn hình
-
-## Cấu Trúc Thư Mục
-
-```
-PortfolioSaaS/
-├── Controllers/
-│   ├── HomeController.cs
-│   ├── ProjectController.cs
-│   ├── BlogController.cs
-│   └── ContactController.cs
-├── Data/
-│   └── ApplicationDbContext.cs
-├── Models/
-│   ├── UserProfile.cs
-│   ├── Project.cs
-│   ├── BlogPost.cs
-│   └── ContactMessage.cs
-├── Views/
-│   ├── Shared/_Layout.cshtml
-│   ├── Home/Index.cshtml
-│   ├── Project/Index.cshtml, Details.cshtml
-│   ├── Blog/Index.cshtml, Details.cshtml
-│   └── Contact/Index.cshtml
-├── wwwroot/
-│   ├── css/site.css
-│   ├── js/site.js
-│   └── images/
-├── Program.cs
-├── appsettings.json
-└── README.md
-```
+- Quản lý hồ sơ cá nhân, dự án, kinh nghiệm làm việc và blog.
+- Đăng ký, đăng nhập và phân quyền admin.
+- CRUD nội dung qua giao diện quản trị.
+- Upload ảnh dự án/blog lên Cloudinary.
+- Form liên hệ lưu tin nhắn vào database.
+- Giao diện responsive, phù hợp desktop và mobile.
 
 ## Cách Chạy
 
 ### 1. Clone repository
 
 ```bash
-git clone https://github.com/quocdev/PortfolioSaaS.git
-cd PortfolioSaaS/PortfolioSaaS
+git clone https://github.com/nquocduy6799/PortfolioSaaS.git
+cd PortfolioSaaS
 ```
 
-### 2. Cấu hình database
+### 2. Cấu hình database và Cloudinary
 
-Cập nhật connection string trong `appsettings.json` nếu cần:
+Cập nhật `appsettings.json` hoặc dùng biến môi trường cho connection string và Cloudinary:
 
 ```json
 "ConnectionStrings": {
-    "DefaultConnection": "Server=(localdb)\\mssqllocaldb;Database=PortfolioSaaSDb;Trusted_Connection=True;MultipleActiveResultSets=true"
+  "DefaultConnection": "Server=(localdb)\\mssqllocaldb;Database=PortfolioSaaSDb;Trusted_Connection=True;MultipleActiveResultSets=true"
 }
 ```
 
 ### 3. Chạy migration
 
 ```bash
-dotnet ef migrations add InitialCreate
 dotnet ef database update
 ```
 
@@ -91,20 +58,11 @@ dotnet run
 
 Truy cập: `http://localhost:5000`
 
-## Triển Khai
+## Link
 
-- **Azure App Service** — Deploy qua GitHub Actions hoặc Azure CLI
-- **Domain**: [quocdev.me](https://quocdev.me) trỏ đến hosting
-
-## Link Demo
-
-- **Website**: [https://quocdev.me](https://quocdev.me)
-- **GitHub**: [https://github.com/quocdev/PortfolioSaaS](https://github.com/quocdev/PortfolioSaaS)
+- Website: https://quocdev.me
+- GitHub: https://github.com/nquocduy6799/PortfolioSaaS
 
 ## Tác Giả
 
-**Quốc Dev** — Full-Stack .NET Developer
-
----
-
-*Built with ❤️ using ASP.NET Core & TailwindCSS*
+Quốc Duy - Full-Stack .NET Developer
